@@ -1,0 +1,21 @@
+
+:root {
+  --bg-matte: #121212;        /* principal */
+  --bg-surface: #181818;      /* Negro ligeramente más claro para tarjetas */
+  --gold-main: #D4AF37;       /* gold elegant*/
+  --gold-glow: rgba(212, 175, 55, 0.25); /* mouse animation */
+  --text-primary: #F2F2F2;    
+  --text-secondary: #9A9A9A;  
+  --border-subtle: #2A2A2A;   
+
+  --font-arcade: 'Press Start 2P', monospace;
+  --font-clean: 'Inter', sans-serif;
+}
+
+/* RESET BÁSICO */
+* 
+    {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

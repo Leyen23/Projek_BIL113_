@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">   
+    <head>
+  <meta charset="UTF-8">
+  <!-- little screens like mobiles -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Liogames | Arcade Minimalist</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Liogames</a>
+    
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+
+        <!-- La clase 'active' resalta en dorado la página donde estás actualmente -->
+        <li><a href="index.html" class="active">Start</a></li>
+        <li><a href="flappy.html">Play</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL (<main>)
+       Agrupa el Hero de bienvenida y la cuadrícula de contenido.
+       ========================================================= -->
+  <main class="container">
+
+    <!-- SECCIÓN HERO: Presentación minimalista estilo arcade -->
+    <section class="hero">
+      <p class="arcade-tag">PRESS START • 1990 EDITION</p>
+      <h1>CHALLENGE YOUR REACTIONS</h1>
+      <p class="hero-subtitle">
+       Enter your initials, beat the record in Flappy Bird, and secure your spot in the Hall of Fame.
+      </p>
+      <!-- Botón principal que lleva a la pantalla del formulario + juego -->
+      <a href="flappy.html" class="btn-gold">START GAME</a>
+    </section>
+
+    <!-- SECCIÓN PRINCIPAL (2 columnas en PC, 1 columna en móvil):
+         Izquierda: Tarjeta del juego | Derecha: Vista rápida del Top 3 -->
+    <section class="dashboard-grid">
+
+      <!-- TARJETA 1: Acceso y detalles de Flappy Bird -->
+      <article class="gold-card game-card">
+        <div class="card-header">
+          <h2>FLAPPY BIRD</h2>
+          <span class="badge">1 JUGADOR</span>
+        </div>
+        <p class="card-text">
+          Avoid the obstacles with a single tap. By registering, you'll save your player profile and score automatically.
+        </p>
+        <ul class="rules-list">
+          <li><strong>Controls:</strong> Spacebar or Click</li>
+          <li><strong>Objective:</strong> Pass through as many pipes as possible</li>
+          <li><strong>Difficulty:</strong> Classic Arcade</li>
+        </ul>
+        <a href="flappy.html" class="btn-gold btn-full">PLAY GAME</a>
+      </article>
+
+      <!-- TARJETA 2: Resumen rápido del Leaderboard (Top 3) -->
+      <article class="gold-card ranking-preview">
+        <div class="card-header">
+          <h2>TOP 3 ACTUAL</h2>
+          <span class="badge">HALL OF FAME</span>
+        </div>
+
+        <!-- Tabla minimalista (luego JS reemplazará estos datos de ejemplo con los reales) -->
+        <table class="arcade-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>PLAYER</th>
+              <th>SCORE</th>
+            </tr>
+          </thead>
+          <tbody id="top3-preview">
+            <tr>
+              <td class="rank-1">01</td>
+              <td>LEO</td>
+              <td>42</td>
+            </tr>
+            <tr>
+              <td class="rank-2">02</td>
+              <td>ARC</td>
+              <td>28</td>
+            </tr>
+            <tr>
+              <td class="rank-3">03</td>
+              <td>CPU</td>
+              <td>15</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Enlace a la página dedicada del ranking completo -->
+        <a href="leaderboard.html" class="link-gold">View complete table &rarr;</a>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA (<footer>)
+       Incluye los créditos y el acceso discreto al panel de Admin.
+       ========================================================= -->
+  <footer class="footer">
+    <p>&copy; 2026 Liogames — developed with HTML5 & CSS3</p>
+    <p>&copy; Leonardo Arellano</p>
+    <p>&copy; Instagram @leo_are19</p>
+    <p>&copy; GitHub: https://github.com/Leyen23</p>
+    <a href="admin.html" class="admin-link">Panel Admin</a>
+  </footer>
+
+</body>
+
+</html>
