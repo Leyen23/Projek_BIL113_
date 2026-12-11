@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard | Liogames</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Comparte la preferencia del tema con las demás secciones -->
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Lio<span>Games</span></a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="flappy.html">Play</a></li>
+        <li><a href="leaderboard.html" class="glitch" data-text="LEADERBOARD">Scoreboard</a></li>
+        <li><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Modo claro</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="arcade-tag">HALL OF FAME</p>
+      <h1 class="glitch" data-text="LEADERBOARD">Leaderboard</h1>
+      <p class="hero-subtitle">The best scores.</p>
+    </section>
+
+    <!-- Tabla pública: solo muestra apodo y puntuación -->
+    <section class="gold-card leaderboard-card" aria-labelledby="leaderboard-title">
+      <div class="card-header">
+        <h2 id="leaderboard-title">TOP SCORES</h2>
+        <span class="badge">TOP 20</span>
+      </div>
+      <table class="arcade-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">PLAYER</th>
+            <th scope="col">SCORE</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+      <p id="leaderboard-message" class="card-text" aria-live="polite"></p>
+    </section>
+
+    <!-- Pruebas visibles de física y guardado JSON -->
+    <section class="gold-card test-panel" aria-labelledby="tests-title">
+      <div class="card-header">
+        <h2 id="tests-title">GAME TESTS AND JSON OUTPUT</h2>
+        <button type="button" class="theme-toggle" id="run-tests">Run Tests</button>
+      </div>
+      <p class="card-text">
+        Tests for jump mechanics, boundaries, pipes, and score saving are conducted.
+        Test records are temporary and will be restored upon completion.
+      </p>
+      <ol id="test-results" class="test-results" aria-live="polite"></ol>
+      <p id="test-summary" class="test-summary" aria-live="polite"></p>
+      <h3 class="json-title">Example JSON generated during the test</h3>
+      <pre id="storage-json" class="storage-json">Tests will display a safe example of the record here.</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Liogames — developed with HTML5 &amp; CSS3</p>
+    <p>&copy; Leonardo Arellano</p>
+    <p>&copy; Instagram @leo_are19</p>
+    <p>&copy; GitHub: https://github.com/Leyen23</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <!-- Se carga solo la lógica de física; sin canvas no inicia otra partida -->
+  <script src="js/flappy.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="tests/flappy.test.js"></script>
+</body>
+</html>

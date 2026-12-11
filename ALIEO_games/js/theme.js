@@ -1,5 +1,5 @@
 /* =========================================================
-   Ligt MODE: 
+   LIGHT MODE: 
    ========================================================= */
 const themeToggle = document.querySelector("#theme-toggle");
 const savedTheme = localStorage.getItem("liogames-theme");

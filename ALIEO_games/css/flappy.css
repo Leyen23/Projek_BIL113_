@@ -1,0 +1,195 @@
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   FORM LIKE ARCADE
+   ========================================================= */
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.form-title {
+  font-family: var(--font-arcade);
+  font-size: 1.2rem;
+  color: var(--gold-main);
+  margin-bottom: 1rem;
+}
+
+.arcade-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  text-align: left;
+  margin-top: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-group label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.input-group input {
+  background-color: var(--bg-matte);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.85rem;
+  color: var(--text-primary);
+  font-family: var(--font-clean);
+  font-size: 0.95rem;
+  caret-color: var(--gold-main); /* Color dorado para la barrita al escribir */
+  transition: border-color 0.25s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--gold-main);
+}
+
+/* =========================================================
+   Desing Game Area
+   ========================================================= */
+.game-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.5rem;
+  flex-wrap: wrap; /* Si la pantalla es pequeña, coloca el panel arriba del juego */
+}
+
+.control-panel {
+  width: 300px;
+  gap: 1.5rem;
+}
+
+.player-info h2 {
+  font-family: var(--font-arcade);
+  font-size: 1.1rem;
+  color: var(--gold-main);
+  margin: 0.6rem 0;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.score-label strong {
+  color: var(--text-primary);
+  font-family: var(--font-arcade);
+  font-size: 1rem;
+}
+
+/* =========================================================
+   Bottom
+   ========================================================= */
+.selector-group h3 {
+  font-family: var(--font-arcade);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.7rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Cuadrícula de 2x2 */
+  gap: 0.6rem;
+}
+
+.opt-btn {
+  background-color: var(--bg-matte);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.6rem;
+  font-family: var(--font-clean);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.opt-btn:hover {
+  border-color: var(--gold-main);
+  color: var(--text-primary);
+}
+
+/* Botón seleccionado actualmente */
+.opt-btn.active {
+  background-color: var(--gold-main);
+  color: var(--bg-matte);
+  border-color: var(--gold-main);
+}
+
+.controls-hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+}
+
+.difficulty-hint {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--gold-main);
+  font-weight: 600;
+}
+
+.difficulty-unlocked {
+  color: var(--gold-cursor);
+}
+
+/* =========================================================
+   Game views
+   ========================================================= */
+.canvas-wrapper {
+  position: relative; /* Permite centrar los overlays encima del canvas */
+  border: 2px solid var(--gold-main);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 25px var(--gold-glow);
+  line-height: 0; /* Evita un pequeño espacio vacío debajo del canvas */
+}
+
+#flappy-canvas {
+  display: block;
+  cursor: pointer;
+  image-rendering: pixelated; /* Mantiene los bordes nítidos estilo retro */
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0; /* Ocupa exactamente todo el tamaño del canvas */
+  background-color: rgba(12, 12, 12, 0.82);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  line-height: 1.6;
+}
+
+.game-overlay h2 {
+  font-family: var(--font-arcade);
+  color: var(--gold-main);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
