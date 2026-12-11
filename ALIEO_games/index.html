@@ -12,12 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Script que permite cambiar el tema de color de la página -->
+  <script src="js/theme.js" defer></script>
 </head>
 
 <body>
 
   <header class="navbar">
-    <a href="index.html" class="logo">Liogames</a>
+    <!-- Logo visual junto al nombre de Liogames -->
+    <a href="index.html" class="logo">
+      <span class="logo-mark" aria-hidden="false">
+        <img src="assets/Logo_web_Image_dwytycdwytycdwyt.jpeg" alt="">
+      </span>
+      <span class="logo-title">Liogames</span>
+    </a>
     
     <nav aria-label="Navegación principal">
       <ul class="nav-links">
@@ -26,6 +34,8 @@
         <li><a href="index.html" class="active">Start</a></li>
         <li><a href="flappy.html">Play</a></li>
         <li><a href="leaderboard.html">Leaderboard</a></li>
+        <!-- Alterna entre el modo oscuro y el modo claro -->
+        <li><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Modo claro</button></li>
 
       </ul>
     </nav>
@@ -56,7 +66,7 @@
       <article class="gold-card game-card">
         <div class="card-header">
           <h2>FLAPPY BIRD</h2>
-          <span class="badge">1 JUGADOR</span>
+          <span class="badge">1 P</span>
         </div>
         <p class="card-text">
           Avoid the obstacles with a single tap. By registering, you'll save your player profile and score automatically.
@@ -120,7 +130,6 @@
     <p>&copy; Leonardo Arellano</p>
     <p>&copy; Instagram @leo_are19</p>
     <p>&copy; GitHub: https://github.com/Leyen23</p>
-    <a href="admin.html" class="admin-link">Panel Admin</a>
   </footer>
 
 </body>
