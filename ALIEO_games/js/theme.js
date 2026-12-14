@@ -1,6 +1,4 @@
-/* =========================================================
-   SHARED LIGHT AND DARK THEME SWITCH
-   ========================================================= */
+
 const themeToggle = document.querySelector("#theme-toggle");
 const savedTheme = localStorage.getItem("liogames-theme");
 

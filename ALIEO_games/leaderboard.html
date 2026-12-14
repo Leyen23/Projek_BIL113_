@@ -8,10 +8,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Comparte la preferencia del tema con las demás secciones -->
   <script src="js/theme.js" defer></script>
 </head>
 <body>
+
+  <div class="arcade-background" aria-hidden="true">
+    <div class="arcade-pipes">
+      <span class="arcade-pipe" style="--pipe-left: 7%; --pipe-top: 34%; --pipe-bottom: 61%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 19%; --pipe-top: 42%; --pipe-bottom: 69%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 31%; --pipe-top: 31%; --pipe-bottom: 58%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 43%; --pipe-top: 38%; --pipe-bottom: 65%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 57%; --pipe-top: 34%; --pipe-bottom: 61%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 69%; --pipe-top: 42%; --pipe-bottom: 69%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 81%; --pipe-top: 31%; --pipe-bottom: 58%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 93%; --pipe-top: 38%; --pipe-bottom: 65%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+
+    </div>
+    <span class="arcade-bird"></span>
+  </div>
   <header class="navbar">
     <a href="index.html" class="logo">Lio<span>Games</span></a>
     <nav aria-label="Main navigation">
@@ -30,6 +60,7 @@
             </svg>
           </button>
         </li>
+        
       </ul>
     </nav>
   </header>
@@ -41,7 +72,6 @@
       <p class="hero-subtitle">The best scores.</p>
     </section>
 
-    <!-- Tabla pública: solo muestra apodo y puntuación -->
     <section class="gold-card leaderboard-card" aria-labelledby="leaderboard-title">
       <div class="card-header">
         <h2 id="leaderboard-title">TOP SCORES</h2>
@@ -59,29 +89,13 @@
       </table>
       <p id="leaderboard-message" class="card-text" aria-live="polite"></p>
     </section>
-
-    <!-- Pruebas visibles de física y guardado JSON -->
-    <section class="gold-card test-panel" aria-labelledby="tests-title">
-      <div class="card-header">
-        <h2 id="tests-title">GAME TESTS AND JSON OUTPUT</h2>
-        <button type="button" class="theme-toggle" id="run-tests">Run Tests</button>
-      </div>
-      <p class="card-text">
-        Tests for jump mechanics, boundaries, pipes, and score saving are conducted.
-        Test records are temporary and will be restored upon completion.
-      </p>
-      <ol id="test-results" class="test-results" aria-live="polite"></ol>
-      <p id="test-summary" class="test-summary" aria-live="polite"></p>
-      <h3 class="json-title">Example JSON generated during the test</h3>
-      <pre id="storage-json" class="storage-json">Tests will display a safe example of the record here.</pre>
-    </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Liogames — developed with HTML5 &amp; CSS3</p>
-    <p>&copy; Leonardo Arellano</p>
-    <p>&copy; Instagram @leo_are19</p>
-    <p>&copy; GitHub: https://github.com/Leyen23</p>
+    <a href="https://liogames.com" target="_blank">&copy; 2026 Liogames — developed with HTML5 &amp; CSS3</a>
+    <a href="https://linkedin.com/in/leonardo-arellano" target="_blank">&copy; Leonardo Arellano</a>
+    <a href="https://instagram.com/leo_are19" target="_blank">&copy; Instagram @leo_are19</a>
+    <a href="https://github.com/Leyen23" target="_blank">&copy; GitHub: https://github.com/Leyen23</a>
   </footer>
 
   <script src="js/storage.js"></script>

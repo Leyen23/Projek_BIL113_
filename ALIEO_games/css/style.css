@@ -641,6 +641,14 @@ body[data-theme="light"] .arcade-background::after {
   font-size: 0.8rem;
 }
 
+footer a {
+  color: #ffffff; 
+  text-decoration: none; 
+}
+
+footer a:hover {
+  color: #ffcc00; 
+}
 .admin-link {
   color: var(--text-secondary);
   text-decoration: none;
