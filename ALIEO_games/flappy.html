@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flappy Bird </title>
+  <title>Flappy Bird | Liogames</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -17,12 +17,22 @@
 
   <header class="navbar">
     <a href="index.html" class="logo">Lio<span>Games</span></a>
-    <nav aria-label="Navegación principal">
+    <nav aria-label="Main navigation">
       <ul class="nav-links">
         <li><a href="index.html">Start</a></li>
         <li><a href="flappy.html" class="active">Play</a></li>
         <li><a href="leaderboard.html">Leaderboard</a></li>
-        <li><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Modo claro</button></li>
+        <li>
+          <button class="theme-toggle theme-switch" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>
+            </svg>
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
@@ -43,17 +53,17 @@
       <form id="player-form" class="arcade-form">
         <div class="input-group">
           <label for="nickname">Nickname / Initials (Max. 8 characters)</label>
-          <input type="text" id="nickname" maxlength="8" placeholder="Ej: LEO99" required>
+          <input type="text" id="nickname" maxlength="8" placeholder="e.g. LEO99" required>
         </div>
 
         <div class="input-group">
           <label for="nombre">Full Name</label>
-          <input type="text" id="nombre" placeholder="Ej: Leonardo Arellano" required>
+          <input type="text" id="nombre" placeholder="e.g. Leonardo Arellano" required>
         </div>
 
         <div class="input-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="jugador@correo.com" required>
+          <input type="email" id="email" placeholder="player@email.com" required>
         </div>
 
         <button type="submit" class="btn-gold btn-full">ENTER THE MACHINE</button>
@@ -78,7 +88,7 @@
           <h3>CHARACTER</h3>
           <div class="options-grid" id="char-selector">
             <button type="button" class="opt-btn active" data-char="hoja">Leaf</button>
-            <button type="button" class="opt-btn" data-char="pluma">Deather</button>
+            <button type="button" class="opt-btn" data-char="pluma">Feather</button>
             <button type="button" class="opt-btn" data-char="llama">Fire</button>
             <button type="button" class="opt-btn" data-char="copo">Snowflake</button>
           </div>
@@ -96,9 +106,9 @@
         </div>
 
         <p class="controls-hint">
-          Controls: <strong>SPACE</strong>, <strong>ARROW UP</strong> or <strong>Clic</strong> in the screen.
+          Controls: <strong>SPACE</strong>, <strong>ARROW UP</strong>, or click the game screen.
           <span id="difficulty-hint" class="difficulty-hint" aria-live="polite">
-            the pipes start moving at 20 points.
+            Pipes start moving when you reach 20 points.
           </span>
         </p>
       </aside>
@@ -110,7 +120,7 @@
         <!-- Mensaje inicial antes de dar el primer salto -->
         <div id="start-overlay" class="game-overlay">
           <p class="arcade-tag">Are you ready?</p>
-          <p>Press <strong>SPACE</strong> or <strong>CLIC</strong> to Fly</p>
+          <p>Press <strong>SPACE</strong> or <strong>CLICK</strong> to fly.</p>
         </div>
 
         <!-- Pantalla de Game Over -->

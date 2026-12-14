@@ -9,7 +9,7 @@
   let failed = 0;
 
   function updateSummary() {
-    summary.textContent = `${passed} pruebas correctas; ${failed} fallidas.`;
+    summary.textContent = `${passed} tests passed; ${failed} failed.`;
     summary.className = `test-summary ${failed === 0 ? "test-pass" : "test-fail"}`;
   }
 
@@ -52,31 +52,31 @@
     reset();
 
     if (!core) {
-      run("carga de las funciones de física", () => {
-        throw new Error("no se encontró FlappyGameCore");
+      run("loads the physics functions", () => {
+        throw new Error("FlappyGameCore was not found");
       });
       return;
     }
 
-    run("el salto mueve al personaje hacia arriba", () => {
+    run("jump moves the character upward", () => {
       const bird = { y: 250, velocity: -420, gravity: 1200 };
-      if (core.advanceBird(bird).y >= bird.y) throw new Error("el primer salto no subió");
+      if (core.advanceBird(bird).y >= bird.y) throw new Error("the first jump did not rise");
     });
 
-    run("el personaje alcanza la altura esperada", () => {
+    run("the character reaches the expected height", () => {
       const bird = { y: 250, velocity: -420, gravity: 1200 };
       const highestPoint = advanceFrames(bird, 19);
-      if (highestPoint.y >= 190) throw new Error(`altura alcanzada: ${highestPoint.y}px`);
+      if (highestPoint.y >= 190) throw new Error(`reached height: ${highestPoint.y}px`);
     });
 
-    run("la gravedad hace que el personaje vuelva a bajar", () => {
+    run("gravity brings the character back down", () => {
       const bird = { y: 250, velocity: -420, gravity: 1200 };
       if (advanceFrames(bird, 50).y <= bird.y) {
-        throw new Error("el personaje no volvió a descender");
+        throw new Error("the character did not descend");
       }
     });
 
-    run("la trayectoria no depende de la frecuencia de pantalla", () => {
+    run("trajectory is consistent at different frame rates", () => {
       const bird = { y: 250, velocity: -420, gravity: 1200 };
       let atSixtyFps = { ...bird };
       let atOneTwentyFps = { ...bird };
@@ -89,47 +89,47 @@
       }
 
       if (Math.abs(atSixtyFps.y - atOneTwentyFps.y) > 0.01) {
-        throw new Error("la trayectoria cambia con los FPS");
+        throw new Error("trajectory changed with the frame rate");
       }
     });
 
-    run("detecta el choque con el techo y el suelo", () => {
-      if (!core.hitsBoundary({ y: -1, size: 32 }, 512)) throw new Error("no detectó el techo");
-      if (!core.hitsBoundary({ y: 480, size: 32 }, 512)) throw new Error("no detectó el suelo");
+    run("detects collisions with the ceiling and ground", () => {
+      if (!core.hitsBoundary({ y: -1, size: 32 }, 512)) throw new Error("ceiling collision was missed");
+      if (!core.hitsBoundary({ y: 480, size: 32 }, 512)) throw new Error("ground collision was missed");
     });
 
-    run("detecta un tubo que invade la hitbox", () => {
+    run("detects a pipe entering the hitbox", () => {
       if (!core.hitsPipe(
         { x: 80, y: 100, size: 32 },
         { x: 100, topHeight: 110 },
         56,
         145
       )) {
-        throw new Error("no detectó el tubo");
+        throw new Error("pipe collision was missed");
       }
     });
 
-    run("no marca choque con un tubo distante", () => {
+    run("does not report a collision with a distant pipe", () => {
       if (core.hitsPipe(
         { x: 80, y: 100, size: 32 },
         { x: 200, topHeight: 110 },
         56,
         145
       )) {
-        throw new Error("detectó un falso choque");
+        throw new Error("reported a false collision");
       }
     });
 
-    run("cuenta el tubo solo al cruzar su borde", () => {
-      if (!core.hasPassedPipe(80, 20, 56)) throw new Error("no contó el tubo cruzado");
-      if (core.hasPassedPipe(80, 25, 56)) throw new Error("contó el tubo antes de cruzarlo");
+    run("scores only after the bird passes a pipe", () => {
+      if (!core.hasPassedPipe(80, 20, 56)) throw new Error("did not score after passing the pipe");
+      if (core.hasPassedPipe(80, 25, 56)) throw new Error("scored before passing the pipe");
     });
 
-    run("los tubos empiezan a moverse al llegar a 20 puntos", () => {
+    run("pipes start moving at 20 points", () => {
       const stationaryTop = core.getPipeTop(180, 0.5, 0, 19, 60, 307);
       const movingTop = core.getPipeTop(180, 0.5, 0, 20, 60, 307);
-      if (stationaryTop !== 180) throw new Error("el tubo se movió antes de tiempo");
-      if (movingTop === 180) throw new Error("el tubo no comenzó a moverse");
+      if (stationaryTop !== 180) throw new Error("pipes moved before the score threshold");
+      if (movingTop === 180) throw new Error("pipes did not start moving");
     });
   };
 })();

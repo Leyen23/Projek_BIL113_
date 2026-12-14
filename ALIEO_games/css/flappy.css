@@ -12,7 +12,7 @@
 }
 
 .form-title {
-  font-family: var(--font-arcade);
+  font-family: var(--font-heading);
   font-size: 1.2rem;
   color: var(--gold-main);
   margin-bottom: 1rem;
@@ -72,7 +72,7 @@
 }
 
 .player-info h2 {
-  font-family: var(--font-arcade);
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   color: var(--gold-main);
   margin: 0.6rem 0;
@@ -93,7 +93,7 @@
    Bottom
    ========================================================= */
 .selector-group h3 {
-  font-family: var(--font-arcade);
+  font-family: var(--font-heading);
   font-size: 0.7rem;
   color: var(--text-secondary);
   margin-bottom: 0.7rem;
@@ -180,7 +180,7 @@
 }
 
 .game-overlay h2 {
-  font-family: var(--font-arcade);
+  font-family: var(--font-heading);
   color: var(--gold-main);
   font-size: 1.4rem;
   margin-bottom: 1rem;

@@ -16,7 +16,38 @@
   <script src="js/theme.js" defer></script>
 </head>
 
-<body>
+<body class="home-page">
+
+  <!-- CSS-only looping arcade scene used as the blurred home background -->
+  <div class="arcade-background" aria-hidden="true">
+    <div class="arcade-pipes">
+      <span class="arcade-pipe" style="--pipe-left: 7%; --pipe-top: 34%; --pipe-bottom: 61%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 19%; --pipe-top: 42%; --pipe-bottom: 69%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 31%; --pipe-top: 31%; --pipe-bottom: 58%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 43%; --pipe-top: 38%; --pipe-bottom: 65%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 57%; --pipe-top: 34%; --pipe-bottom: 61%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 69%; --pipe-top: 42%; --pipe-bottom: 69%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 81%; --pipe-top: 31%; --pipe-bottom: 58%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+      <span class="arcade-pipe" style="--pipe-left: 93%; --pipe-top: 38%; --pipe-bottom: 65%;">
+        <i class="pipe-upper"></i><i class="pipe-lower"></i>
+      </span>
+    </div>
+    <span class="arcade-bird"></span>
+  </div>
 
   <header class="navbar">
     <!-- Logo visual junto al nombre de Liogames -->
@@ -27,15 +58,25 @@
       <span class="logo-title">Liogames</span>
     </a>
     
-    <nav aria-label="Navegación principal">
+    <nav aria-label="Main navigation">
       <ul class="nav-links">
 
         <!-- La clase 'active' resalta en dorado la página donde estás actualmente -->
         <li><a href="index.html" class="active">Start</a></li>
         <li><a href="flappy.html">Play</a></li>
         <li><a href="leaderboard.html">Leaderboard</a></li>
-        <!-- Alterna entre el modo oscuro y el modo claro -->
-        <li><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Modo claro</button></li>
+        <!-- Switches between light and dark themes -->
+        <li>
+          <button class="theme-toggle theme-switch" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>
+            </svg>
+          </button>
+        </li>
 
       </ul>
     </nav>
@@ -50,7 +91,7 @@
     <!-- Presentación minimalista estilo arcade -->
     <section class="hero">
       <p class="arcade-tag">PRESS START • 1990 EDITION</p>
-      <h1 class="glitch" data-text="DESAFÍA TUS REFLEJOS">Challenge Your Reactions</h1>
+      <h1 class="glitch" data-text="CHALLENGE YOUR REACTIONS">Challenge Your Reactions</h1>
       <p class="hero-subtitle">
        Enter your initials, beat the record in Flappy Bird, and secure your spot in the Hall of Fame.
       </p>

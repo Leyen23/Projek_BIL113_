@@ -14,7 +14,7 @@
       const games = window.GameStorage.getTopGames(20);
 
       if (games.length === 0) {
-        leaderboardMessage.textContent = "Todavía no hay puntuaciones guardadas.";
+        leaderboardMessage.textContent = "No scores have been saved yet.";
         return;
       }
 
@@ -35,7 +35,7 @@
       });
     } catch (error) {
       leaderboardMessage.textContent =
-        "No se pudieron leer las puntuaciones de este navegador.";
+        "Scores could not be read from this browser.";
       console.error("Error al pintar el leaderboard.", error);
     }
   }
@@ -64,13 +64,13 @@
       localStorage.setItem(storage.storageKey, "[]");
 
       storage.saveGame(
-        { nickname: "TESTLOW", name: "Prueba", email: "test@example.test" },
+        { nickname: "TESTLOW", name: "Test Record", email: "test@example.test" },
         12,
         "leaf",
         "forest"
       );
       storage.saveGame(
-        { nickname: "TESTHIGH", name: "Prueba", email: "test@example.test" },
+        { nickname: "TESTHIGH", name: "Test Record", email: "test@example.test" },
         42,
         "feather",
         "sky"
@@ -79,29 +79,29 @@
       const rawJson = localStorage.getItem(storage.storageKey);
       savedGames = JSON.parse(rawJson);
 
-      runner.run("serializa y recupera las puntuaciones como JSON", () => {
+      runner.run("serializes and reads scores as JSON", () => {
         if (!Array.isArray(savedGames) || savedGames.length !== 2) {
-          throw new Error("se esperaban dos registros en el JSON");
+          throw new Error("expected two records in the JSON");
         }
         if (savedGames[0].nickname !== "TESTHIGH" || savedGames[0].score !== 42) {
-          throw new Error("no se recuperó la puntuación guardada");
+          throw new Error("the saved score was not read correctly");
         }
       });
 
-      runner.run("ordena el leaderboard de mayor a menor", () => {
+      runner.run("sorts the leaderboard from highest to lowest", () => {
         if (savedGames[0].score < savedGames[1].score) {
-          throw new Error("las puntuaciones no están ordenadas");
+          throw new Error("scores are not sorted");
         }
         if (storage.getTopGames(1)[0].nickname !== "TESTHIGH") {
-          throw new Error("el Top 1 no coincide con la puntuación más alta");
+          throw new Error("the top score does not match the highest score");
         }
       });
 
       const validTestJson = localStorage.getItem(storage.storageKey);
-      localStorage.setItem(storage.storageKey, "{ JSON inválido");
-      runner.run("maneja JSON dañado sin detener la página", () => {
+      localStorage.setItem(storage.storageKey, "{ invalid JSON");
+      runner.run("handles invalid JSON without breaking the page", () => {
         if (storage.getGames().length !== 0) {
-          throw new Error("se esperaba una lista vacía al leer JSON inválido");
+          throw new Error("expected an empty list for invalid JSON");
         }
       });
       localStorage.setItem(storage.storageKey, validTestJson);
@@ -118,7 +118,7 @@
         2
       );
     } catch (error) {
-      runner.run("Prueba de persistencia JSON", () => {
+      runner.run("JSON persistence test", () => {
         throw new Error(error.message);
       });
     } finally {
@@ -129,7 +129,7 @@
           localStorage.setItem(storage.storageKey, originalJson);
         }
       } catch (error) {
-        runner.run("Restauración de los datos originales", () => {
+        runner.run("restores the original saved data", () => {
           throw new Error(error.message);
         });
       }

@@ -1,4 +1,12 @@
 
+@font-face {
+  font-family: "Alba Super";
+  src: url("../assets/fonts/Alba-Super.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-matte: #121212;        /* principal */
   --bg-surface: #181818; 
@@ -15,6 +23,7 @@
 
   --font-arcade: 'Press Start 2P', monospace;
   --font-clean: 'Inter', sans-serif;
+  --font-heading: 'Alba Super', var(--font-arcade);
 }
 
 /* =========================================================
@@ -143,6 +152,181 @@ body[data-theme="light"] .logo-mark img {
   background-color: var(--gold-main);
   color: var(--text-on-gold);
 }
+
+.theme-switch {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.35rem;
+  border-radius: 50%;
+  color: var(--gold-main);
+}
+
+.theme-switch svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.theme-switch .icon-moon {
+  display: none;
+}
+
+body[data-theme="light"] .theme-switch .icon-sun {
+  display: none;
+}
+
+body[data-theme="light"] .theme-switch .icon-moon {
+  display: block;
+}
+
+/* Fondo arcade en bucle: el desenfoque deja el contenido en primer plano */
+body.home-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.arcade-background {
+  position: fixed;
+  inset: -10px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  filter: blur(8px) brightness(0.7) saturate(0.65);
+  opacity: 0.42;
+}
+
+.arcade-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.4);
+}
+
+.arcade-pipes {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  animation: pipes-loop 12s linear infinite;
+}
+
+.arcade-pipe {
+  position: absolute;
+  top: 0;
+  left: var(--pipe-left);
+  width: clamp(32px, 4vw, 56px);
+  height: 88%;
+}
+
+.pipe-upper,
+.pipe-lower {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  border: 2px solid rgba(212, 175, 55, 0.65);
+  background: linear-gradient(90deg, rgba(53, 42, 13, 0.75), rgba(156, 122, 18, 0.75), rgba(53, 42, 13, 0.75));
+}
+
+.pipe-upper {
+  top: 0;
+  height: var(--pipe-top);
+}
+
+.pipe-lower {
+  top: var(--pipe-bottom);
+  bottom: 0;
+}
+
+.pipe-upper::after,
+.pipe-lower::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  width: calc(100% + 14px);
+  height: 11px;
+  border: 2px solid rgba(212, 175, 55, 0.75);
+  background: rgba(108, 85, 16, 0.8);
+}
+
+.pipe-upper::after {
+  bottom: -7px;
+}
+
+.pipe-lower::before {
+  top: -7px;
+}
+
+.arcade-bird {
+  position: absolute;
+  top: 43%;
+  left: 34%;
+  width: 38px;
+  height: 28px;
+  border-radius: 55% 48% 48% 55%;
+  background: var(--gold-main);
+  clip-path: polygon(0 42%, 23% 24%, 57% 18%, 81% 34%, 100% 52%, 78% 70%, 42% 84%, 12% 72%);
+  animation: bird-loop 1.15s ease-in-out infinite;
+}
+
+.arcade-bird::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 5px;
+  width: 15px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-cursor);
+  transform-origin: 80% 50%;
+  animation: bird-wing 0.28s steps(2, end) infinite alternate;
+}
+
+.arcade-bird::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-primary);
+}
+
+@keyframes pipes-loop {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes bird-loop {
+  0%, 100% { transform: translateY(14px) rotate(7deg); }
+  50% { transform: translateY(-17px) rotate(-8deg); }
+}
+
+@keyframes bird-wing {
+  from { transform: rotate(-22deg) scaleY(0.75); }
+  to { transform: rotate(20deg) scaleY(1.1); }
+}
+
+body[data-theme="light"] .arcade-background {
+  filter: blur(8px) brightness(1.1) saturate(0.55);
+  opacity: 0.25;
+}
+
+body[data-theme="light"] .arcade-background::after {
+  background: rgba(255, 255, 255, 0.68);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-pipes,
+  .arcade-bird,
+  .arcade-bird::before {
+    animation: none;
+  }
+}
 /* =========================================================
    EFfect GLITCH RETRO  
    ========================================================= */
@@ -222,7 +406,7 @@ body[data-theme="light"] .logo-mark img {
 }
 
 .hero h1 {
-  font-family: var(--font-arcade);
+  font-family: var(--font-heading);
   font-size: 1.8rem;
   line-height: 1.4;
   color: var(--text-primary);
@@ -301,7 +485,7 @@ body[data-theme="light"] .logo-mark img {
 }
 
 .card-header h2 {
-  font-family: var(--font-arcade);
+  font-family: var(--font-heading);
   font-size: 0.9rem;
   color: var(--gold-main);
 }
@@ -394,6 +578,7 @@ body[data-theme="light"] .logo-mark img {
 }
 
 .json-title {
+  font-family: var(--font-heading);
   font-size: 0.85rem;
   margin-bottom: 0.6rem;
 }

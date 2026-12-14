@@ -228,14 +228,14 @@
     const email = emailInput.value.trim();
 
     if (!nickname) {
-      nicknameInput.setCustomValidity("Escribe un apodo para continuar.");
+      nicknameInput.setCustomValidity("Enter a nickname to continue.");
       nicknameInput.reportValidity();
       return;
     }
 
     nicknameInput.setCustomValidity("");
-    nameInput.setCustomValidity(name ? "" : "Escribe tu nombre.");
-    emailInput.setCustomValidity(email ? "" : "Escribe tu correo electrónico.");
+    nameInput.setCustomValidity(name ? "" : "Enter your name.");
+    emailInput.setCustomValidity(email ? "" : "Enter your email address.");
 
     if (!playerForm.reportValidity()) return;
 
@@ -325,7 +325,7 @@
     gameStatus = GAME_STATUS.READY;
 
     scoreDisplay.textContent = "0";
-    difficultyHint.textContent = "Los tubos empezarán a moverse al llegar a 20 puntos.";
+    difficultyHint.textContent = "Pipes start moving when you reach 20 points.";
     difficultyHint.classList.remove("difficulty-unlocked");
     gameOverOverlay.classList.add("hidden");
     startOverlay.classList.remove("hidden");
@@ -334,7 +334,7 @@
 
   function saveFinishedGame() {
     if (!window.GameStorage) {
-      console.error("No se encontró GameStorage en js/storage.js.");
+      console.error("GameStorage was not found in js/storage.js.");
       return;
     }
 
@@ -350,7 +350,7 @@
         currentWorld
       );
     } catch (error) {
-      console.error("No se pudo guardar la partida en el navegador.", error);
+      console.error("The game could not be saved in this browser.", error);
     }
   }
 
@@ -432,7 +432,7 @@
         score += 1;
         scoreDisplay.textContent = String(score);
         if (score >= GAME_CONFIG.difficultyScore) {
-          difficultyHint.textContent = "¡Dificultad aumentada: los tubos se mueven!";
+          difficultyHint.textContent = "Difficulty increased: the pipes are moving!";
           difficultyHint.classList.add("difficulty-unlocked");
         }
       }

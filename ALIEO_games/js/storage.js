@@ -25,7 +25,7 @@
       if (!Array.isArray(savedGames)) return [];
       return savedGames.map(normalizeGame);
     } catch (error) {
-      console.warn("No se pudieron leer las puntuaciones guardadas.", error);
+      console.warn("Saved scores could not be read.", error);
       return [];
     }
   }
