@@ -1,42 +1,69 @@
-/* =========================================================
-   PUNTUACIONES Y PRUEBAS DE ALMACENAMIENTO
-   ========================================================= */
+
 (() => {
   const leaderboardBody = document.getElementById("leaderboard-body");
   const leaderboardMessage = document.getElementById("leaderboard-message");
+  const top3Preview = document.getElementById("top3-preview");
   const testButton = document.getElementById("run-tests");
   const jsonPreview = document.getElementById("storage-json");
 
-  function renderLeaderboard() {
-    leaderboardBody.replaceChildren();
+  function appendScoreRows(target, games) {
+    games.forEach((game, index) => {
+      const row = document.createElement("tr");
+      const rank = document.createElement("td");
+      const nickname = document.createElement("td");
+      const score = document.createElement("td");
+
+      rank.textContent = String(index + 1).padStart(2, "0");
+      rank.className = index < 3 ? `rank-${index + 1}` : "";
+      nickname.textContent = game.nickname || "PLAYER";
+      score.textContent = String(game.score);
+
+      row.append(rank, nickname, score);
+      target.appendChild(row);
+    });
+  }
+
+  function renderScoreboards() {
+    if (!window.GameStorage) {
+      if (leaderboardMessage) {
+        leaderboardMessage.textContent = "Score storage is unavailable.";
+      }
+      return;
+    }
 
     try {
-      const games = window.GameStorage.getTopGames(20);
+      if (leaderboardBody) {
+        const games = window.GameStorage.getTopGames(20);
+        leaderboardBody.replaceChildren();
 
-      if (games.length === 0) {
-        leaderboardMessage.textContent = "No scores have been saved yet.";
-        return;
+        if (games.length > 0) {
+          appendScoreRows(leaderboardBody, games);
+          leaderboardMessage.textContent = "";
+        } else {
+          leaderboardMessage.textContent = "No scores have been saved yet.";
+        }
       }
 
-      leaderboardMessage.textContent = "";
-      games.forEach((game, index) => {
-        const row = document.createElement("tr");
-        const rank = document.createElement("td");
-        const nickname = document.createElement("td");
-        const score = document.createElement("td");
+      if (top3Preview) {
+        const games = window.GameStorage.getTopGames(3);
+        top3Preview.replaceChildren();
 
-        rank.textContent = String(index + 1).padStart(2, "0");
-        rank.className = index < 3 ? `rank-${index + 1}` : "";
-        nickname.textContent = game.nickname || "PLAYER";
-        score.textContent = String(game.score);
-
-        row.append(rank, nickname, score);
-        leaderboardBody.appendChild(row);
-      });
+        if (games.length > 0) {
+          appendScoreRows(top3Preview, games);
+        } else {
+          const row = document.createElement("tr");
+          const message = document.createElement("td");
+          message.colSpan = 3;
+          message.textContent = "No scores yet.";
+          row.appendChild(message);
+          top3Preview.appendChild(row);
+        }
+      }
     } catch (error) {
-      leaderboardMessage.textContent =
-        "Scores could not be read from this browser.";
-      console.error("Error al pintar el leaderboard.", error);
+      if (leaderboardMessage) {
+        leaderboardMessage.textContent = "Scores could not be read from this browser.";
+      }
+      console.error("Could not render saved scores.", error);
     }
   }
 
@@ -44,7 +71,7 @@
     const runner = window.FlappyTestRunner;
     const storage = window.GameStorage;
 
-    if (!runner || !storage) return;
+    if (!runner || !storage || !testButton || !jsonPreview) return;
 
     let originalJson;
 
@@ -106,7 +133,6 @@
       });
       localStorage.setItem(storage.storageKey, validTestJson);
 
-      /* No se muestran nombre ni correo en el panel de pruebas */
       jsonPreview.textContent = JSON.stringify(
         savedGames.map(({ nickname, score, character, world }) => ({
           nickname,
@@ -134,7 +160,7 @@
         });
       }
 
-      renderLeaderboard();
+      renderScoreboards();
       runner.finish();
     }
   }
@@ -146,7 +172,10 @@
     runStorageTests();
   }
 
-  renderLeaderboard();
-  testButton.addEventListener("click", runAllTests);
-  window.addEventListener("load", runAllTests, { once: true });
+  renderScoreboards();
+
+  if (testButton) {
+    testButton.addEventListener("click", runAllTests);
+    window.addEventListener("load", runAllTests, { once: true });
+  }
 })();

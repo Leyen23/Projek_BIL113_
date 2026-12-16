@@ -642,12 +642,12 @@ body[data-theme="light"] .arcade-background::after {
 }
 
 footer a {
-  color: #ffffff; 
-  text-decoration: none; 
+  color: var(--text-secondary);
+  text-decoration: none;
 }
 
 footer a:hover {
-  color: #ffcc00; 
+  color: var(--gold-main);
 }
 .admin-link {
   color: var(--text-secondary);

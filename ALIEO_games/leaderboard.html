@@ -89,6 +89,22 @@
       </table>
       <p id="leaderboard-message" class="card-text" aria-live="polite"></p>
     </section>
+
+   
+    <section class="gold-card test-panel" aria-labelledby="tests-title">
+      <div class="card-header">
+        <h2 id="tests-title">GAME TESTS AND JSON OUTPUT</h2>
+        <button type="button" class="theme-toggle" id="run-tests">Run Tests</button>
+      </div>
+      <p class="card-text">
+        Checks cover jumping, boundaries, pipes, and score saving.
+        Temporary test records are restored when the checks finish.
+      </p>
+      <ol id="test-results" class="test-results" aria-live="polite"></ol>
+      <p id="test-summary" class="test-summary" aria-live="polite"></p>
+      <h3 class="json-title">Example JSON generated during the test</h3>
+      <pre id="storage-json" class="storage-json">Run the tests to see a safe sample of the stored score data.</pre>
+    </section>
   </main>
 
   <footer class="footer">
@@ -99,7 +115,6 @@
   </footer>
 
   <script src="js/storage.js"></script>
-  <!-- Se carga solo la lógica de física; sin canvas no inicia otra partida -->
   <script src="js/flappy.js"></script>
   <script src="js/leaderboard.js"></script>
   <script src="tests/flappy.test.js"></script>
