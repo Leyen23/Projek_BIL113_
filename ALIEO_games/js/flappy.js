@@ -168,6 +168,11 @@
   const scoreDisplay = document.getElementById("current-score");
   const scorePopup = document.getElementById("score-pop");
   const finalScoreDisplay = document.getElementById("final-score");
+  const gameOverTitle = document.getElementById("gameover-title");
+  const recordBanner = document.getElementById("record-banner");
+  const recordMessage = document.getElementById("record-message");
+  const recordScoreDisplay = document.getElementById("record-score");
+  const confettiContainer = document.getElementById("confetti-container");
   const startOverlay = document.getElementById("start-overlay");
   const gameOverOverlay = document.getElementById("gameover-overlay");
   const restartButton = document.getElementById("btn-restart");
@@ -186,6 +191,11 @@
     scoreDisplay,
     scorePopup,
     finalScoreDisplay,
+    gameOverTitle,
+    recordBanner,
+    recordMessage,
+    recordScoreDisplay,
+    confettiContainer,
     startOverlay,
     gameOverOverlay,
     restartButton,
@@ -223,6 +233,8 @@
   let elapsedTime = 0;
   let pipeSpawnTimer = 0;
   let lastFrameTimestamp = null;
+  let sharedBestAtStart = 0;
+  let sharedBestLoaded = false;
   let pipes = [];
   let loopIsRunning = false;
 
@@ -337,11 +349,62 @@
     scoreDisplay.classList.remove("score-bump");
     scorePopup.textContent = "";
     scorePopup.classList.remove("score-popup-active");
+    gameOverTitle.textContent = "GAME OVER";
+    recordBanner.classList.add("hidden");
+    confettiContainer.replaceChildren();
     difficultyHint.textContent = "Pipes start moving when you reach 20 points.";
     difficultyHint.classList.remove("difficulty-unlocked");
     gameOverOverlay.classList.add("hidden");
     startOverlay.classList.remove("hidden");
+    loadSharedRecordAtStart();
     drawGame();
+  }
+
+  function loadSharedRecordAtStart() {
+    sharedBestAtStart = 0;
+    sharedBestLoaded = false;
+    if (!window.GameStorage) return;
+
+    window.GameStorage.getSharedTopGames(1).then(({ games, shared }) => {
+      if (!shared) return;
+      sharedBestAtStart = Number(games[0]?.score) || 0;
+      sharedBestLoaded = true;
+    });
+  }
+
+  function getPersonalBest() {
+    const key = `alieo_personal_best_${currentPlayer.nickname}`;
+    try {
+      return Number(localStorage.getItem(key)) || 0;
+    } catch (error) {
+      console.warn("Personal best could not be read.", error);
+      return 0;
+    }
+  }
+
+  function savePersonalBest(bestScore) {
+    const key = `alieo_personal_best_${currentPlayer.nickname}`;
+    try {
+      localStorage.setItem(key, String(bestScore));
+    } catch (error) {
+      console.warn("Personal best could not be saved.", error);
+    }
+  }
+
+  function launchConfetti() {
+    const colors = ["#D4AF37", "#F3E5AB", "#FFF4C2", "#CD7F32", "#FFFFFF"];
+    confettiContainer.replaceChildren();
+
+    for (let index = 0; index < 64; index += 1) {
+      const piece = document.createElement("span");
+      piece.className = "confetti-piece";
+      piece.style.setProperty("--confetti-left", `${Math.random() * 100}%`);
+      piece.style.setProperty("--confetti-delay", `${Math.random() * 0.45}s`);
+      piece.style.setProperty("--confetti-color", colors[index % colors.length]);
+      piece.style.setProperty("--confetti-spin", `${Math.random() * 900 - 450}deg`);
+      piece.style.setProperty("--confetti-sway", `${Math.random() * 140 - 70}px`);
+      confettiContainer.appendChild(piece);
+    }
   }
 
   async function saveFinishedGame() {
@@ -371,9 +434,32 @@
 
     gameStatus = GAME_STATUS.GAME_OVER;
     finalScoreDisplay.textContent = String(score);
+
+    const previousBest = getPersonalBest();
+    const newPersonalRecord = score > previousBest;
+    const newGlobalRecord = sharedBestLoaded && score > sharedBestAtStart;
+
+    if (newPersonalRecord) {
+      savePersonalBest(score);
+    }
+
+    if (newPersonalRecord || newGlobalRecord) {
+      gameOverTitle.textContent = "NEW RECORD!";
+      recordMessage.textContent = newGlobalRecord
+        ? "NEW ALL-TIME HIGH SCORE!"
+        : "NEW PERSONAL BEST!";
+      recordScoreDisplay.textContent = String(score);
+      recordBanner.classList.remove("hidden");
+      launchConfetti();
+    } else {
+      gameOverTitle.textContent = "GAME OVER";
+      recordBanner.classList.add("hidden");
+      confettiContainer.replaceChildren();
+    }
+
     startOverlay.classList.add("hidden");
     gameOverOverlay.classList.remove("hidden");
-    saveFinishedGame();
+    void saveFinishedGame();
   }
 
   function createPipe() {

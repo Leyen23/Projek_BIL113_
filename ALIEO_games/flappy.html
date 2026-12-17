@@ -159,7 +159,12 @@
 
         <!-- Pantalla de Game Over -->
         <div id="gameover-overlay" class="game-overlay hidden">
-          <h2>GAME OVER</h2>
+          <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+          <h2 id="gameover-title">GAME OVER</h2>
+          <div id="record-banner" class="record-banner hidden" role="status" aria-live="polite">
+            <p id="record-message" class="record-message">NEW PERSONAL RECORD!</p>
+            <p>Best score: <strong id="record-score">0</strong></p>
+          </div>
           <p>Final Score: <strong id="final-score">0</strong></p>
           <div class="overlay-actions">
             <button type="button" id="btn-restart" class="btn-gold">Try Again</button>
