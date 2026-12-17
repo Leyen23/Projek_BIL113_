@@ -85,9 +85,55 @@
 }
 
 .score-label strong {
+  display: inline-block;
   color: var(--text-primary);
   font-family: var(--font-arcade);
   font-size: 1rem;
+}
+
+.score-value {
+  position: relative;
+  display: inline-block;
+}
+
+.score-popup {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.45rem);
+  color: var(--gold-main);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.score-popup-active {
+  animation: score-popup-rise 0.65s ease-out forwards;
+}
+
+.score-bump {
+  animation: score-counter-bump 0.3s ease-out;
+}
+
+@keyframes score-popup-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.75);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(1);
+  }
+}
+
+@keyframes score-counter-bump {
+  50% { transform: scale(1.3); }
 }
 
 /* =========================================================

@@ -23,7 +23,7 @@
     });
   }
 
-  function renderScoreboards() {
+  async function renderScoreboards() {
     if (!window.GameStorage) {
       if (leaderboardMessage) {
         leaderboardMessage.textContent = "Score storage is unavailable.";
@@ -32,24 +32,31 @@
     }
 
     try {
+      const { games, shared } = await window.GameStorage.getSharedTopGames(20);
+
       if (leaderboardBody) {
-        const games = window.GameStorage.getTopGames(20);
         leaderboardBody.replaceChildren();
 
         if (games.length > 0) {
           appendScoreRows(leaderboardBody, games);
-          leaderboardMessage.textContent = "";
-        } else {
+        }
+
+        if (!shared) {
+          leaderboardMessage.textContent =
+            "Shared leaderboard unavailable; showing scores saved in this browser.";
+        } else if (games.length === 0) {
           leaderboardMessage.textContent = "No scores have been saved yet.";
+        } else {
+          leaderboardMessage.textContent = "";
         }
       }
 
       if (top3Preview) {
-        const games = window.GameStorage.getTopGames(3);
         top3Preview.replaceChildren();
+        const topScores = games.slice(0, 3);
 
-        if (games.length > 0) {
-          appendScoreRows(top3Preview, games);
+        if (topScores.length > 0) {
+          appendScoreRows(top3Preview, topScores);
         } else {
           const row = document.createElement("tr");
           const message = document.createElement("td");
@@ -94,13 +101,15 @@
         { nickname: "TESTLOW", name: "Test Record", email: "test@example.test" },
         12,
         "leaf",
-        "forest"
+        "forest",
+        { remote: false }
       );
       storage.saveGame(
         { nickname: "TESTHIGH", name: "Test Record", email: "test@example.test" },
         42,
         "feather",
-        "sky"
+        "sky",
+        { remote: false }
       );
 
       const rawJson = localStorage.getItem(storage.storageKey);

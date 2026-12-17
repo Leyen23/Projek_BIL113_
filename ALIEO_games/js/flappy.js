@@ -166,6 +166,7 @@
   const emailInput = document.getElementById("email");
   const nicknameDisplay = document.getElementById("display-nickname");
   const scoreDisplay = document.getElementById("current-score");
+  const scorePopup = document.getElementById("score-pop");
   const finalScoreDisplay = document.getElementById("final-score");
   const startOverlay = document.getElementById("start-overlay");
   const gameOverOverlay = document.getElementById("gameover-overlay");
@@ -183,6 +184,7 @@
     emailInput,
     nicknameDisplay,
     scoreDisplay,
+    scorePopup,
     finalScoreDisplay,
     startOverlay,
     gameOverOverlay,
@@ -195,6 +197,13 @@
     console.error("Faltan elementos necesarios para iniciar Flappy Bird.");
     return;
   }
+
+  scoreDisplay.addEventListener("animationend", () => {
+    scoreDisplay.classList.remove("score-bump");
+  });
+  scorePopup.addEventListener("animationend", () => {
+    scorePopup.classList.remove("score-popup-active");
+  });
 
   const bird = {
     x: 80,
@@ -325,6 +334,9 @@
     gameStatus = GAME_STATUS.READY;
 
     scoreDisplay.textContent = "0";
+    scoreDisplay.classList.remove("score-bump");
+    scorePopup.textContent = "";
+    scorePopup.classList.remove("score-popup-active");
     difficultyHint.textContent = "Pipes start moving when you reach 20 points.";
     difficultyHint.classList.remove("difficulty-unlocked");
     gameOverOverlay.classList.add("hidden");
@@ -332,14 +344,14 @@
     drawGame();
   }
 
-  function saveFinishedGame() {
+  async function saveFinishedGame() {
     if (!window.GameStorage) {
       console.error("GameStorage was not found in js/storage.js.");
       return;
     }
 
     try {
-      window.GameStorage.saveGame(
+      await window.GameStorage.saveGame(
         {
           nickname: currentPlayer.nickname,
           name: currentPlayer.name,
@@ -431,6 +443,12 @@
         pipe.passed = true;
         score += 1;
         scoreDisplay.textContent = String(score);
+        scorePopup.textContent = "+1";
+        scoreDisplay.classList.remove("score-bump");
+        scorePopup.classList.remove("score-popup-active");
+        void scorePopup.offsetWidth;
+        scoreDisplay.classList.add("score-bump");
+        scorePopup.classList.add("score-popup-active");
         if (score >= GAME_CONFIG.difficultyScore) {
           difficultyHint.textContent = "Difficulty increased: the pipes are moving!";
           difficultyHint.classList.add("difficulty-unlocked");

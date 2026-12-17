@@ -108,7 +108,13 @@
         <div class="player-info">
           <span class="badge">Active Player</span>
           <h2 id="display-nickname">PLAYER</h2>
-          <p class="score-label">SCORE: <strong id="current-score">0</strong></p>
+          <p class="score-label">
+            SCORE:
+            <span class="score-value">
+              <strong id="current-score" aria-live="polite" aria-atomic="true">0</strong>
+              <span id="score-pop" class="score-popup" aria-hidden="true"></span>
+            </span>
+          </p>
         </div>
 
         <!-- SELECTOR DE PERSONAJE (4 opciones retro) -->
